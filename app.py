@@ -24,35 +24,70 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import cv2
 
+# RENDER: Deteksi environment Render
+IS_RENDER = os.environ.get('RENDER', False) or os.environ.get('RENDER_SERVICE_ID') or os.environ.get('PORT')
+
+# RENDER: Setup base directory
+if IS_RENDER:
+    # Di Render, gunakan /tmp untuk file temporary atau current directory
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    # RENDER: Gunakan /tmp untuk uploads karena lebih reliable di Render
+    UPLOAD_DIR = '/tmp/trustdverify_uploads'
+    LEDGER_DIR = '/tmp/trustdverify_ledger'
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    UPLOAD_DIR = 'uploads'
+    LEDGER_DIR = 'ledger'
+
 # Import dari core (semua business logic)
 from core import watermark_engine, analyze_ai_risk, generate_ela_image, get_ela_report, analyze_forensic
 
 app = Flask(__name__)
 
-# Configuration
+# RENDER: Configuration dengan path yang dinamis
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'trustdverify-global-secure-key-2024')
-app.config['UPLOAD_FOLDER'] = 'uploads'
+app.config['UPLOAD_FOLDER'] = UPLOAD_DIR
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg', 'pdf', 'webp'}
 
-# Ensure directories exist
-for dir_path in ['uploads', 'ledger', 'static/qr_codes', 'static/certificates', 'static/ela_results']:
+# RENDER: Ensure directories exist dengan path yang benar
+for dir_path in [UPLOAD_DIR, LEDGER_DIR, 'static/qr_codes', 'static/certificates', 'static/ela_results']:
     os.makedirs(dir_path, exist_ok=True)
 
-# Initialize ledger files
-if not os.path.exists('ledger/certificates.json'):
-    with open('ledger/certificates.json', 'w') as f:
+# RENDER: Initialize ledger files dengan path dinamis
+certs_file = os.path.join(LEDGER_DIR, 'certificates.json')
+creators_file = os.path.join(LEDGER_DIR, 'creators.json')
+
+if not os.path.exists(certs_file):
+    with open(certs_file, 'w') as f:
         json.dump([], f, indent=2)
 
-if not os.path.exists('ledger/creators.json'):
-    with open('ledger/creators.json', 'w') as f:
+if not os.path.exists(creators_file):
+    with open(creators_file, 'w') as f:
         json.dump({}, f, indent=2)
 
 # Ledger Management
 class LedgerManager:
-    def __init__(self):
-        self.certificates_file = 'ledger/certificates.json'
-        self.creators_file = 'ledger/creators.json'
+    # RENDER: Tambahkan parameter ledger_dir
+    def __init__(self, ledger_dir=None):
+        if ledger_dir:
+            self.ledger_dir = ledger_dir
+        else:
+            self.ledger_dir = LEDGER_DIR
+            
+        self.certificates_file = os.path.join(self.ledger_dir, 'certificates.json')
+        self.creators_file = os.path.join(self.ledger_dir, 'creators.json')
+        
+        # RENDER: Pastikan directory exists
+        os.makedirs(self.ledger_dir, exist_ok=True)
+        
+        # RENDER: Initialize files if not exist
+        if not os.path.exists(self.certificates_file):
+            with open(self.certificates_file, 'w') as f:
+                json.dump([], f)
+        if not os.path.exists(self.creators_file):
+            with open(self.creators_file, 'w') as f:
+                json.dump({}, f)
     
     def get_all_certificates(self):
         try:
@@ -170,7 +205,8 @@ class LedgerManager:
             'monthly_counts': monthly_counts
         }
 
-ledger = LedgerManager()
+# RENDER: Initialize ledger dengan path yang benar
+ledger = LedgerManager(ledger_dir=LEDGER_DIR)
 
 # Helper Functions
 def allowed_file(filename):
@@ -799,7 +835,7 @@ def test_page():
     <html>
         <head>
             <title>TrustDverify Test</title>
-            <script src="https://cdn.tailwindcss.com"></script>
+            <script src="https://cdn.tailwindcss.com "></script>
             <style>
                 body {{ background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%); }}
             </style>
@@ -898,19 +934,38 @@ def test_page():
     </html>
     '''
 
+# RENDER: Update bagian main untuk production
 if __name__ == '__main__':
+    # RENDER: Gunakan PORT dari environment variable (Render menyediakan ini)
     port = int(os.environ.get('PORT', 5000))
+    
+    # RENDER: Create directories on startup
+    for dir_path in [UPLOAD_DIR, LEDGER_DIR, 'static/qr_codes', 'static/certificates', 'static/ela_results']:
+        os.makedirs(dir_path, exist_ok=True)
+    
+    # RENDER: Initialize ledger files
+    certs_file = os.path.join(LEDGER_DIR, 'certificates.json')
+    creators_file = os.path.join(LEDGER_DIR, 'creators.json')
+    
+    if not os.path.exists(certs_file):
+        with open(certs_file, 'w') as f:
+            json.dump([], f, indent=2)
+    
+    if not os.path.exists(creators_file):
+        with open(creators_file, 'w') as f:
+            json.dump({}, f, indent=2)
     
     print(f"""
     ╔═══════════════════════════════════════════════╗
     ║     TrustDverify Global - Starting Server     ║
     ╚═══════════════════════════════════════════════╝
     
-    🌐 Server: http://localhost:{port}
+    🌐 Server: http://0.0.0.0:{port}
     🐍 Python: {sys.version.split()[0]}
     🧮 NumPy: {np.__version__}
     🤖 OpenCV: {cv2.__version__}
     📊 Certificates: {len(ledger.get_all_certificates())}
+    🖥️  Environment: {'Render Production' if IS_RENDER else 'Local Development'}
     
     📍 Quick Links:
     • Homepage: http://localhost:{port}/
@@ -932,4 +987,5 @@ if __name__ == '__main__':
     Press Ctrl+C to stop the server
     """)
     
-    app.run(host='0.0.0.0', port=port, debug=True)
+    # RENDER: Gunakan host='0.0.0.0' agar bisa diakses publik
+    app.run(host='0.0.0.0', port=port, debug=not IS_RENDER)

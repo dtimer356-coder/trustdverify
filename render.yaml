@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: trustdverify-global
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --worker-class gevent --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PORT
+        value: 10000
+    disk:
+      name: trustdverify-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
