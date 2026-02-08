@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - TrustDverify Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-sans flex items-center justify-center p-6">
+    <div class="max-w-md w-full text-center">
+        <div class="mb-8">
+            <div class="w-24 h-24 bg-red-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="text-4xl">⚠️</span>
+            </div>
+            <h1 class="text-3xl font-bold text-red-400 mb-4">System Error</h1>
+            <p class="text-gray-400 mb-6">{{ message }}</p>
+            
+            <div class="bg-gray-800/50 rounded-lg p-4 mb-6 text-left">
+                <h3 class="font-semibold mb-2 text-cyan-400">Troubleshooting Steps:</h3>
+                <ol class="text-sm text-gray-400 list-decimal list-inside space-y-1">
+                    <li>Install dependencies: <code class="bg-gray-900 px-2 py-1 rounded">pip install -r requirements.txt</code></li>
+                    <li>Ensure Python 3.8+ is installed</li>
+                    <li>Check if all core modules exist</li>
+                    <li>Restart the application</li>
+                </ol>
+            </div>
+            
+            <div class="space-y-4">
+                <a href="/test" 
+                   class="block w-full py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg 
+                          font-semibold hover:from-cyan-600 hover:to-cyan-700 transition">
+                    Check System Status
+                </a>
+                <button onclick="location.reload()" 
+                   class="block w-full py-3 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg 
+                          font-semibold hover:from-purple-600 hover:to-purple-700 transition">
+                    Reload Page
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

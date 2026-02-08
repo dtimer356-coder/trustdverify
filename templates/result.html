@@ -1,0 +1,83 @@
+k<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Result - TrustDverify Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(26, 26, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-sans">
+    <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="glass rounded-2xl p-8 max-w-md w-full text-center">
+            <div class="mb-8">
+                {% if result.status == 'authentic' %}
+                <div class="w-24 h-24 bg-green-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl">✅</span>
+                </div>
+                <h1 class="text-3xl font-bold text-green-400 mb-2">Content Authentic</h1>
+                <p class="text-gray-400">This content matches the registered version.</p>
+                
+                {% elif result.status == 'tampered' %}
+                <div class="w-24 h-24 bg-red-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl">❌</span>
+                </div>
+                <h1 class="text-3xl font-bold text-red-400 mb-2">Content Tampered</h1>
+                <p class="text-gray-400">This content has been modified since registration.</p>
+                
+                {% elif result.status == 'not_registered' %}
+                <div class="w-24 h-24 bg-yellow-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl">⚠️</span>
+                </div>
+                <h1 class="text-3xl font-bold text-yellow-400 mb-2">Not Registered</h1>
+                <p class="text-gray-400">This content is not registered in our system.</p>
+                
+                {% else %}
+                <div class="w-24 h-24 bg-cyan-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl">ℹ️</span>
+                </div>
+                <h1 class="text-3xl font-bold gradient-text mb-2">Verification Result</h1>
+                <p class="text-gray-400">Verification completed successfully.</p>
+                {% endif %}
+            </div>
+            
+            {% if result.certificate_id %}
+            <div class="mb-6">
+                <p class="text-sm text-gray-500 mb-1">Certificate ID</p>
+                <p class="text-xl font-mono font-bold text-cyan-400">{{ result.certificate_id }}</p>
+            </div>
+            {% endif %}
+            
+            <div class="space-y-4">
+                <a href="/verify" 
+                   class="block w-full py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg 
+                          font-semibold hover:from-cyan-600 hover:to-cyan-700 transition">
+                    Verify Another File
+                </a>
+                <a href="/" 
+                   class="block w-full py-3 glass border border-gray-700 rounded-lg 
+                          font-semibold hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                    Return Home
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TrustDverify Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(26, 26, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .table-row:hover {
+            background: rgba(0, 255, 255, 0.05);
+        }
+        /* TAMBAHAN: Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            border: 2px solid #FF6B9D;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 107, 157, 0.3);
+            animation: modalFadeIn 0.3s ease;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* TAMBAHAN: Toast styles */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        .toast.success {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            border: 1px solid #10B981;
+        }
+        .toast.error {
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            border: 1px solid #EF4444;
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-sans">
+    <!-- TAMBAHAN: Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Operation successful</span>
+    </div>
+
+    <!-- TAMBAHAN: Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="text-6xl mb-4 text-red-500">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-4 text-white">Delete Certificate?</h2>
+            <p class="text-gray-400 mb-6">
+                Are you sure you want to delete certificate <br>
+                <span id="deleteCertId" class="text-cyan-400 font-mono font-bold"></span>?
+            </p>
+            <p class="text-sm text-red-400 mb-6">
+                This will permanently delete the certificate and all associated files.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <button onclick="closeModal()" 
+                        class="px-6 py-3 glass border border-gray-600 rounded-xl font-semibold hover:border-gray-400 transition">
+                    Cancel
+                </button>
+                <button onclick="confirmDelete()" 
+                        class="px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 rounded-xl font-semibold text-white hover:from-red-700 hover:to-red-800 transition">
+                    Delete Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-lg"></div>
+                        <span class="text-2xl font-bold gradient-text">TrustDverify</span>
+                        <span class="text-sm text-cyan-400 font-semibold">GLOBAL</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-300 hover:text-cyan-300 transition">Home</a>
+                    <a href="/creator" class="text-gray-300 hover:text-cyan-300 transition">Register Content</a>
+                    <a href="/verify" class="text-gray-300 hover:text-cyan-300 transition">Verify Content</a>
+                    <a href="/admin" class="text-cyan-400 font-semibold">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-32 pb-20 px-6">
+        <div class="container mx-auto">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+                <div>
+                    <h1 class="text-4xl font-bold gradient-text">Admin Dashboard</h1>
+                    <p class="text-gray-400 mt-2">Manage certificates and monitor system activity</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <button onclick="exportLedger()" 
+                            class="px-6 py-3 glass border border-cyan-400/30 rounded-lg 
+                                   hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                        Export Ledger
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text mb-2">{{ total_certificates }}</div>
+                    <p class="text-gray-400">Total Certificates</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text mb-2">{{ stats.total_verifications }}</div>
+                    <p class="text-gray-400">Total Verifications</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text mb-2">{{ "%.1f"|format(stats.average_verifications) }}</div>
+                    <p class="text-gray-400">Avg Verifications/Certificate</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text mb-2">{{ stats.monthly_counts|length }}</div>
+                    <p class="text-gray-400">Active Months</p>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="glass rounded-2xl p-6 mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchInput" 
+                               class="w-full px-4 py-3 glass border border-gray-700 rounded-lg 
+                                      focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 
+                                      focus:outline-none transition"
+                               placeholder="Search by Certificate ID, Creator, Title...">
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="searchCertificates()" 
+                                class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg 
+                                       font-semibold hover:from-cyan-600 hover:to-cyan-700 transition">
+                            Search
+                        </button>
+                        <button onclick="clearSearch()" 
+                                class="px-6 py-3 glass border border-gray-700 rounded-lg 
+                                       font-semibold hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Table -->
+            <div class="glass rounded-2xl overflow-hidden mb-12">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-900">
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Certificate ID</th>
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Creator</th>
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Content Title</th>
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Registration Date</th>
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Verifications</th>
+                                <th class="text-left py-4 px-6 font-semibold text-cyan-400">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cert in certificates %}
+                            <!-- TAMBAHAN: data-cert-id attribute -->
+                            <tr class="table-row border-t border-gray-800" data-cert-id="{{ cert.certificate_id }}">
+                                <td class="py-4 px-6 font-mono text-sm">{{ cert.certificate_id }}</td>
+                                <td class="py-4 px-6">{{ cert.creator_name }}</td>
+                                <td class="py-4 px-6">{{ cert.content_title|truncate(40) }}</td>
+                                <td class="py-4 px-6 text-sm">{{ cert.registration_date[:16].replace('T', ' ') if cert.registration_date else '' }}</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full 
+                                                  {{ 'bg-green-400/20 text-green-400' if cert.verification_count > 0 else 'bg-gray-700 text-gray-400' }}">
+                                        {{ cert.verification_count }}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex space-x-3">
+                                        <a href="/verify/{{ cert.certificate_id }}" target="_blank"
+                                           class="text-cyan-400 hover:text-cyan-300 transition"
+                                           title="Verify">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                            </svg>
+                                        </a>
+                                        <a href="/download/certificate/{{ cert.certificate_id }}"
+                                           class="text-purple-400 hover:text-purple-300 transition"
+                                           title="Download Certificate">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                        </a>
+                                        <!-- TAMBAHAN: Delete button -->
+                                        <button onclick="showDeleteModal('{{ cert.certificate_id }}')"
+                                                class="text-red-400 hover:text-red-300 transition"
+                                                title="Delete Certificate">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if certificates|length == 0 %}
+                <div class="text-center py-12">
+                    <svg class="w-16 h-16 text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <h3 class="text-xl font-bold text-gray-400 mb-2">No Certificates Found</h3>
+                    <p class="text-gray-500">Register some content to get started.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Monthly Statistics -->
+            <div class="glass rounded-2xl p-8 mb-12">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Monthly Registration Statistics</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for month, count in stats.monthly_counts.items()|sort(reverse=true) %}
+                    <div class="bg-gray-800/50 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">{{ month }}</span>
+                            <span class="text-2xl font-bold text-cyan-400">{{ count }}</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="h-2 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400" 
+                                 style="width: {{ (count / stats.total_certificates * 100) if stats.total_certificates > 0 else 0 }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- System Information -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">System Health</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-400">Database</span>
+                                <span class="text-green-400 font-bold">Healthy</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-green-500" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-400">AI Analysis</span>
+                                <span class="text-green-400 font-bold">Active</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-cyan-500" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-400">Storage</span>
+                                <span class="text-green-400 font-bold">85% Free</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="h-2 rounded-full bg-purple-500" style="width: 15%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">Quick Actions</h2>
+                    <div class="space-y-4">
+                        <a href="/creator" 
+                           class="block w-full py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-xl 
+                                  font-bold text-center hover:from-cyan-600 hover:to-cyan-700 transition">
+                            Register New Content
+                        </a>
+                        <a href="/verify" 
+                           class="block w-full py-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl 
+                                  font-bold text-center hover:from-purple-600 hover:to-purple-700 transition">
+                            Verify Content
+                        </a>
+                        <a href="/api/certificates" target="_blank"
+                           class="block w-full py-4 border border-cyan-400/30 rounded-xl font-bold text-center 
+                                  hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                            Export Certificates API
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TAMBAHAN: Variabel untuk tracking certificate yang akan dihapus
+        let certificateToDelete = null;
+
+        // TAMBAHAN: Fungsi untuk menampilkan modal
+        function showDeleteModal(certId) {
+            certificateToDelete = certId;
+            document.getElementById('deleteCertId').textContent = certId;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        // TAMBAHAN: Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            certificateToDelete = null;
+        }
+
+        // TAMBAHAN: Fungsi untuk menampilkan toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // TAMBAHAN: Fungsi untuk konfirmasi delete
+        async function confirmDelete() {
+            if (!certificateToDelete) return;
+            
+            try {
+                const response = await fetch(`/admin/api/certificate/${certificateToDelete}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Hapus row dari tabel dengan animasi
+                    const row = document.querySelector(`tr[data-cert-id="${certificateToDelete}"]`);
+                    if (row) {
+                        row.style.transition = 'all 0.3s ease';
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateX(-20px)';
+                        setTimeout(() => {
+                            row.remove();
+                            // Update counter jika perlu
+                            updateCertificateCount(-1);
+                        }, 300);
+                    }
+                    
+                    showToast(`Certificate ${certificateToDelete} deleted successfully`, 'success');
+                } else {
+                    showToast(result.error || 'Failed to delete certificate', 'error');
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showToast('Network error while deleting certificate', 'error');
+            }
+            
+            closeModal();
+        }
+
+        // TAMBAHAN: Update jumlah certificate di UI
+        function updateCertificateCount(change) {
+            const countElements = document.querySelectorAll('.glass.rounded-2xl.p-6 .text-3xl');
+            if (countElements.length > 0) {
+                const currentCount = parseInt(countElements[0].textContent);
+                countElements[0].textContent = Math.max(0, currentCount + change);
+            }
+        }
+
+        // Search functionality
+        function searchCertificates() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                // Simple client-side filtering
+                const rows = document.querySelectorAll('.table-row');
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(query.toLowerCase())) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+        }
+        
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            const rows = document.querySelectorAll('.table-row');
+            rows.forEach(row => {
+                row.style.display = '';
+            });
+        }
+        
+        // Export ledger
+        async function exportLedger() {
+            try {
+                const response = await fetch('/api/certificates');
+                const data = await response.json();
+                
+                // Create downloadable JSON
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `trustdverify-ledger-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showToast('Ledger exported successfully!', 'success');
+                
+            } catch (error) {
+                showToast('Error exporting ledger: ' + error.message, 'error');
+            }
+        }
+        
+        // TAMBAHAN: Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('deleteModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // TAMBAHAN: Keyboard shortcut (Escape to close modal)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Auto-refresh every 5 minutes
+        setTimeout(() => {
+            window.location.reload();
+        }, 5 * 60 * 1000);
+    </script>
+</body>
+</html>

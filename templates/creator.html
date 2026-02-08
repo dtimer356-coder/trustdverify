@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Content - TrustDverify Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(26, 26, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dropzone {
+            border: 2px dashed rgba(0, 255, 255, 0.3) !important;
+            background: rgba(26, 26, 47, 0.5) !important;
+            border-radius: 1rem !important;
+            padding: 3rem !important;
+            transition: all 0.3s ease;
+        }
+        .dropzone:hover {
+            border-color: #00FFFF !important;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2) !important;
+        }
+        .dz-preview {
+            background: rgba(36, 36, 63, 0.8) !important;
+            border-radius: 0.75rem !important;
+            padding: 1rem !important;
+            border: 1px solid rgba(0, 255, 255, 0.2) !important;
+        }
+        .dz-success-mark, .dz-error-mark {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-sans">
+    <!-- Navigation -->
+    <nav class="glass fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-lg"></div>
+                        <span class="text-2xl font-bold gradient-text">TrustDverify</span>
+                        <span class="text-sm text-cyan-400 font-semibold">GLOBAL</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-300 hover:text-cyan-300 transition">Home</a>
+                    <a href="/creator" class="text-cyan-400 font-semibold">Register Content</a>
+                    <a href="/verify" class="text-gray-300 hover:text-cyan-300 transition">Verify Content</a>
+                    <a href="/admin" class="text-gray-300 hover:text-cyan-300 transition">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-32 pb-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-5xl font-bold mb-4 gradient-text">Register Content Authenticity</h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Secure your digital content with cryptographic fingerprints, 
+                    AI analysis, and official certificates. Combat misinformation 
+                    by establishing verifiable provenance.
+                </p>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="glass rounded-2xl p-8 mb-12">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-cyan-400 to-purple-500 
+                                rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">Upload Content</h2>
+                    <p class="text-gray-400">Supported: PNG, JPG, JPEG, PDF, WEBP (Max 16MB)</p>
+                </div>
+
+                <form action="/upload" class="dropzone" id="contentDropzone">
+                    <div class="dz-message" data-dz-message>
+                        <div class="text-center">
+                            <div class="text-cyan-400 mb-4">
+                                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Drop files here</h3>
+                            <p class="text-gray-400">or click to browse</p>
+                            <div class="mt-4">
+                                <button type="button" class="px-6 py-2 glass rounded-lg border border-cyan-400/30 
+                                                             hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                                    Select Files
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Upload Progress -->
+                <div id="uploadProgress" class="mt-6 hidden">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Processing...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div id="progressBar" class="bg-gradient-to-r from-cyan-400 to-purple-500 
+                                                     h-2 rounded-full transition-all duration-300" 
+                             style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div id="analysisResults" class="hidden">
+                <div class="glass rounded-2xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">Content Analysis</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- File Info -->
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-cyan-400">File Information</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Filename:</span>
+                                    <span id="fileName" class="font-mono"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">File Size:</span>
+                                    <span id="fileSize"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">SHA256 Hash:</span>
+                                    <span id="fileHash" class="font-mono text-sm truncate" 
+                                          title="Click to copy"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Analysis -->
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-cyan-400">AI Risk Assessment</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span>Risk Level:</span>
+                                        <span id="riskLevel" class="font-bold"></span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 rounded-full h-3">
+                                        <div id="riskBar" class="h-3 rounded-full transition-all duration-300"></div>
+                                    </div>
+                                </div>
+                                <div id="riskSignals" class="text-sm text-gray-400"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ELA Preview -->
+                    <div id="elaSection" class="mt-8 hidden">
+                        <h4 class="text-lg font-semibold mb-4 text-cyan-400">Forensic Analysis (ELA)</h4>
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/2">
+                                <div class="bg-dark-800 rounded-lg p-4">
+                                    <img id="elaImage" src="" alt="ELA Analysis" 
+                                         class="w-full h-auto rounded-lg">
+                                </div>
+                            </div>
+                            <div class="md:w-1/2">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Edge Score:</span>
+                                        <span id="elaEdgeScore"></span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Uniformity:</span>
+                                        <span id="elaUniformity"></span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Risk Score:</span>
+                                        <span id="elaRiskScore"></span>
+                                    </div>
+                                    <div id="elaIndicators" class="text-sm text-gray-400 mt-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="registrationForm" class="glass rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">Complete Registration</h3>
+                    
+                    <form id="registerForm">
+                        <input type="hidden" id="fileId">
+                        <input type="hidden" id="originalFilename">
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <!-- Creator Information -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-cyan-400">
+                                        Creator Name *
+                                    </label>
+                                    <input type="text" id="creatorName" required
+                                           class="w-full px-4 py-3 glass border border-gray-700 rounded-lg 
+                                                  focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 
+                                                  focus:outline-none transition"
+                                           placeholder="Your name or organization">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-cyan-400">
+                                        Creator Email
+                                    </label>
+                                    <input type="email" id="creatorEmail"
+                                           class="w-full px-4 py-3 glass border border-gray-700 rounded-lg 
+                                                  focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 
+                                                  focus:outline-none transition"
+                                           placeholder="email@example.com">
+                                </div>
+                            </div>
+
+                            <!-- Content Information -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-cyan-400">
+                                        Content Title *
+                                    </label>
+                                    <input type="text" id="contentTitle" required
+                                           class="w-full px-4 py-3 glass border border-gray-700 rounded-lg 
+                                                  focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 
+                                                  focus:outline-none transition"
+                                           placeholder="Descriptive title for your content">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-cyan-400">
+                                        Description
+                                    </label>
+                                    <textarea id="description" rows="3"
+                                              class="w-full px-4 py-3 glass border border-gray-700 rounded-lg 
+                                                     focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 
+                                                     focus:outline-none transition resize-none"
+                                              placeholder="Additional context about this content"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="mb-8">
+                            <div class="flex items-start">
+                                <input type="checkbox" id="terms" required
+                                       class="mt-1 mr-3 h-5 w-5 rounded border-gray-700 
+                                              focus:ring-cyan-400 text-cyan-400">
+                                <label for="terms" class="text-sm text-gray-400">
+                                    I confirm that I am the rightful owner or authorized representative 
+                                    of this content. I understand that TrustDverify will generate a 
+                                    cryptographic fingerprint and certificate for verification purposes.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="flex justify-center">
+                            <button type="submit" 
+                                    class="px-12 py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-xl 
+                                           font-bold text-lg hover:from-cyan-600 hover:to-cyan-700 
+                                           transition transform hover:-translate-y-1 neon-glow 
+                                           disabled:opacity-50 disabled:cursor-not-allowed"
+                                    id="registerBtn">
+                                <span class="flex items-center justify-center">
+                                    <span id="registerText">Generate Certificate</span>
+                                    <svg id="registerSpinner" class="hidden w-5 h-5 ml-2 animate-spin text-white" 
+                                         fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" 
+                                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Success Modal -->
+            <div id="successModal" class="fixed inset-0 glass z-50 hidden items-center justify-center p-6">
+                <div class="glass rounded-2xl p-8 max-w-md w-full animate-float">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-cyan-400 
+                                    rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">Registration Complete!</h3>
+                        <p class="text-gray-400 mb-6">
+                            Your content has been registered successfully. 
+                            Download your certificate and share the verification link.
+                        </p>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">Certificate ID</p>
+                                <p id="certificateId" class="font-mono text-lg font-bold text-cyan-400"></p>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <a id="downloadCertificate" 
+                                   class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg 
+                                          font-semibold hover:from-cyan-600 hover:to-cyan-700 transition 
+                                          text-center">
+                                    Download Certificate (PDF)
+                                </a>
+                                <a id="downloadQR" 
+                                   class="px-6 py-3 glass border border-cyan-400/30 rounded-lg font-semibold 
+                                          hover:border-cyan-400/50 hover:bg-cyan-400/10 transition text-center">
+                                    Download QR Code
+                                </a>
+                                <a id="verificationLink" target="_blank"
+                                   class="px-6 py-3 glass border border-purple-400/30 rounded-lg font-semibold 
+                                          hover:border-purple-400/50 hover:bg-purple-400/10 transition text-center">
+                                    Open Verification Link
+                                </a>
+                            </div>
+                        </div>
+                        <button onclick="location.reload()" 
+                                class="mt-8 text-cyan-400 hover:text-cyan-300 transition">
+                            Register Another File →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Dropzone
+        Dropzone.autoDiscover = false;
+        
+        const dropzone = new Dropzone("#contentDropzone", {
+            url: "/upload",
+            maxFiles: 1,
+            maxFilesize: 16, // MB
+            acceptedFiles: ".png,.jpg,.jpeg,.pdf,.webp",
+            addRemoveLinks: true,
+            dictDefaultMessage: "",
+            dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB.",
+            dictInvalidFileType: "Invalid file type. Only PNG, JPG, PDF, WEBP allowed.",
+            dictRemoveFile: "Remove",
+            dictCancelUpload: "Cancel",
+            init: function() {
+                this.on("addedfile", function(file) {
+                    // Show progress
+                    document.getElementById('uploadProgress').classList.remove('hidden');
+                    document.getElementById('analysisResults').classList.add('hidden');
+                    
+                    // Update progress bar
+                    const progressBar = document.getElementById('progressBar');
+                    const progressPercent = document.getElementById('progressPercent');
+                    
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 5;
+                        if (progress > 90) {
+                            clearInterval(interval);
+                            progressBar.style.width = '90%';
+                            progressPercent.textContent = '90%';
+                        } else {
+                            progressBar.style.width = `${progress}%`;
+                            progressPercent.textContent = `${progress}%`;
+                        }
+                    }, 100);
+                    
+                    file.progressInterval = interval;
+                });
+                
+                this.on("success", function(file, response) {
+                    // Clear progress interval
+                    if (file.progressInterval) {
+                        clearInterval(file.progressInterval);
+                    }
+                    
+                    // Complete progress bar
+                    document.getElementById('progressBar').style.width = '100%';
+                    document.getElementById('progressPercent').textContent = '100%';
+                    
+                    // Check if already registered
+                    if (response.status === 'already_registered') {
+                        alert(`This content is already registered with Certificate ID: ${response.certificate_id}`);
+                        this.removeFile(file);
+                        return;
+                    }
+                    
+                    // Show analysis results after delay
+                    setTimeout(() => {
+                        document.getElementById('uploadProgress').classList.add('hidden');
+                        document.getElementById('analysisResults').classList.remove('hidden');
+                        
+                        // Populate file info
+                        document.getElementById('fileName').textContent = response.filename;
+                        document.getElementById('fileSize').textContent = 
+                            (file.size / 1024 / 1024).toFixed(2) + ' MB';
+                        document.getElementById('fileHash').textContent = response.hash;
+                        document.getElementById('fileId').value = response.file_id;
+                        document.getElementById('originalFilename').value = response.filename;
+                        
+                        // Copy hash on click
+                        document.getElementById('fileHash').addEventListener('click', function() {
+                            navigator.clipboard.writeText(response.hash);
+                            const original = this.textContent;
+                            this.textContent = 'Copied!';
+                            setTimeout(() => this.textContent = original, 2000);
+                        });
+                        
+                        // Populate AI analysis
+                        if (response.ai_analysis && response.ai_analysis.success) {
+                            const ai = response.ai_analysis;
+                            const riskScore = ai.risk_score || 0.5;
+                            
+                            document.getElementById('riskLevel').textContent = ai.risk_level || 'Medium';
+                            document.getElementById('riskLevel').className = 
+                                riskScore < 0.3 ? 'font-bold text-green-400' :
+                                riskScore < 0.7 ? 'font-bold text-yellow-400' :
+                                'font-bold text-red-400';
+                            
+                            const riskBar = document.getElementById('riskBar');
+                            riskBar.style.width = `${riskScore * 100}%`;
+                            riskBar.className = 
+                                riskScore < 0.3 ? 'h-3 rounded-full bg-green-500' :
+                                riskScore < 0.7 ? 'h-3 rounded-full bg-yellow-500' :
+                                'h-3 rounded-full bg-red-500';
+                            
+                            // Add risk signals
+                            const signalsDiv = document.getElementById('riskSignals');
+                            if (ai.detected_signals && ai.detected_signals.length > 0) {
+                                signalsDiv.innerHTML = ai.detected_signals.map(signal => 
+                                    `<div class="flex items-start mb-1">
+                                        <svg class="w-4 h-4 mt-0.5 mr-2 text-cyan-400 flex-shrink-0" 
+                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <span class="text-sm">${signal}</span>
+                                    </div>`
+                                ).join('');
+                            } else {
+                                signalsDiv.innerHTML = '<span class="text-green-400">No significant AI manipulation indicators detected.</span>';
+                            }
+                        }
+                        
+                        // Show ELA analysis if available
+                        if (response.ela_available) {
+                            document.getElementById('elaSection').classList.remove('hidden');
+                            // In production, load actual ELA image from server
+                        }
+                        
+                        // Populate deepfake analysis
+                        if (response.deepfake_analysis) {
+                            const df = response.deepfake_analysis;
+                            if (df.ela_analysis && df.ela_analysis.success) {
+                                const ela = df.ela_analysis;
+                                if (ela.metrics) {
+                                    document.getElementById('elaEdgeScore').textContent = 
+                                        (ela.metrics.edge_score || 0).toFixed(3);
+                                    document.getElementById('elaUniformity').textContent = 
+                                        (ela.metrics.uniformity_score || 0).toFixed(3);
+                                    document.getElementById('elaRiskScore').textContent = 
+                                        (ela.metrics.risk_score || 0.5).toFixed(3);
+                                    
+                                    if (ela.tampering_indicators && ela.tampering_indicators.length > 0) {
+                                        document.getElementById('elaIndicators').innerHTML = 
+                                            '<p class="font-semibold text-yellow-400 mb-2">Detected Indicators:</p>' +
+                                            ela.tampering_indicators.map(ind => 
+                                                `<div class="flex items-start mb-1">
+                                                    <svg class="w-4 h-4 mt-0.5 mr-2 text-yellow-400 flex-shrink-0" 
+                                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                                    </svg>
+                                                    <span class="text-sm">${ind}</span>
+                                                </div>`
+                                            ).join('');
+                                    }
+                                }
+                            }
+                        }
+                        
+                        // Scroll to analysis
+                        document.getElementById('analysisResults').scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                });
+                
+                this.on("error", function(file, errorMessage) {
+                    // Clear progress interval
+                    if (file.progressInterval) {
+                        clearInterval(file.progressInterval);
+                    }
+                    
+                    alert(`Upload error: ${errorMessage}`);
+                    this.removeFile(file);
+                });
+                
+                this.on("removedfile", function() {
+                    document.getElementById('uploadProgress').classList.add('hidden');
+                    document.getElementById('analysisResults').classList.add('hidden');
+                    document.getElementById('progressBar').style.width = '0%';
+                    document.getElementById('progressPercent').textContent = '0%';
+                });
+            }
+        });
+        
+        // Registration form submission
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('registerBtn');
+            const submitText = document.getElementById('registerText');
+            const spinner = document.getElementById('registerSpinner');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Generating Certificate...';
+            spinner.classList.remove('hidden');
+            
+            try {
+                const response = await fetch('/creator/process-registration', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        file_id: document.getElementById('fileId').value,
+                        creator_name: document.getElementById('creatorName').value,
+                        creator_email: document.getElementById('creatorEmail').value,
+                        content_title: document.getElementById('contentTitle').value,
+                        description: document.getElementById('description').value,
+                        original_filename: document.getElementById('originalFilename').value
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Registration failed');
+                }
+                
+                // Show success modal
+                document.getElementById('certificateId').textContent = data.certificate_id;
+                document.getElementById('downloadCertificate').href = data.pdf_url;
+                document.getElementById('downloadQR').href = `/creator/certificate/${data.certificate_id}/qr`;
+                document.getElementById('verificationLink').href = data.verification_url;
+                
+                document.getElementById('successModal').classList.remove('hidden');
+                
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitText.textContent = 'Generate Certificate';
+                spinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

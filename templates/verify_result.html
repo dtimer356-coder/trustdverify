@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Result - TrustDverify Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(26, 26, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .risk-low { background: linear-gradient(90deg, #10B981 0%, #34D399 100%); }
+        .risk-medium { background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%); }
+        .risk-high { background: linear-gradient(90deg, #EF4444 0%, #F87171 100%); }
+    </style>
+</head>
+<body class="text-gray-200 font-sans">
+    <!-- Navigation -->
+    <nav class="glass fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-lg"></div>
+                        <span class="text-2xl font-bold gradient-text">TrustDverify</span>
+                        <span class="text-sm text-cyan-400 font-semibold">GLOBAL</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-300 hover:text-cyan-300 transition">Home</a>
+                    <a href="/creator" class="text-gray-300 hover:text-cyan-300 transition">Register Content</a>
+                    <a href="/verify" class="text-cyan-400 font-semibold">Verify Content</a>
+                    <a href="/admin" class="text-gray-300 hover:text-cyan-300 transition">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-32 pb-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <!-- Result Header -->
+            <div class="glass rounded-2xl p-8 mb-8 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full flex items-center justify-center mb-6"
+                         style="background: {{ result.status_color }}20; border: 2px solid {{ result.status_color }}50;">
+                        <span class="text-4xl">{{ result.status_icon }}</span>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-2" style="color: {{ result.status_color }};">
+                        {{ result.status_message }}
+                    </h1>
+                    {% if result.status_details %}
+                    <p class="text-gray-400 mt-2">{{ result.status_details }}</p>
+                    {% endif %}
+                    <p class="text-gray-400">
+                        Verification completed at {{ result.verification_timestamp[:16].replace('T', ' ') }} UTC
+                    </p>
+                </div>
+            </div>
+
+            {% if result.certificate_found %}
+            <!-- Certificate Information -->
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Certificate Information</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Certificate ID</p>
+                            <p class="text-xl font-mono font-bold text-cyan-400">{{ result.certificate_id }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Creator</p>
+                            <p class="text-lg">{{ result.creator_name }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Content Title</p>
+                            <p class="text-lg">{{ result.content_title }}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Registration Date</p>
+                            <p class="text-lg">{{ result.registration_date[:16].replace('T', ' ') }} UTC</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Total Verifications</p>
+                            <p class="text-lg">{{ result.verification_count }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Hash Match</p>
+                            <p class="text-lg font-semibold {{ 'text-green-400' if result.hash_match else 'text-red-400' }}">
+                                {{ 'Yes' if result.hash_match else 'No' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certificate Actions -->
+                <div class="mt-8 pt-8 border-t border-gray-800">
+                    <div class="flex flex-wrap gap-4">
+                        {% if result.certificate_data %}
+                        <a href="{{ result.certificate_data.pdf_url }}" target="_blank"
+                           class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg 
+                                  font-semibold hover:from-cyan-600 hover:to-cyan-700 transition">
+                            Download Certificate (PDF)
+                        </a>
+                        <a href="{{ result.certificate_data.qr_url }}" target="_blank"
+                           class="px-6 py-3 glass border border-cyan-400/30 rounded-lg font-semibold 
+                                  hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                            Download QR Code
+                        </a>
+                        {% endif %}
+                        <a href="/verify" 
+                           class="px-6 py-3 glass border border-gray-700 rounded-lg font-semibold 
+                                  hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                            Verify Another File
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Hash Comparison -->
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Digital Fingerprint</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-2">Uploaded File Hash (SHA256)</p>
+                        <div class="font-mono bg-dark-800 p-4 rounded-lg text-sm overflow-x-auto">
+                            {{ result.uploaded_hash }}
+                        </div>
+                    </div>
+                    
+                    {% if result.registered_hash %}
+                    <div>
+                        <p class="text-sm text-gray-500 mb-2">Registered Hash (SHA256)</p>
+                        <div class="font-mono bg-dark-800 p-4 rounded-lg text-sm overflow-x-auto">
+                            {{ result.registered_hash }}
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="inline-flex items-center px-6 py-3 rounded-full 
+                                    {{ 'bg-green-400/20 text-green-400' if result.hash_match else 'bg-red-400/20 text-red-400' }}">
+                            <span class="text-2xl mr-3">{{ result.status_icon }}</span>
+                            <span class="font-semibold">
+                                {% if result.hash_match %}
+                                Hashes Match - Content Authentic
+                                {% else %}
+                                Hashes Don't Match - Content May Be Tampered
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center">
+                        <div class="inline-flex items-center px-6 py-3 rounded-full bg-yellow-400/20 text-yellow-400">
+                            <span class="text-2xl mr-3">⚠️</span>
+                            <span class="font-semibold">Content Not Found in Registry</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if result.watermark_detected %}
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Digital Watermark Detected</h2>
+                
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-green-400/20 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-3xl">🔒</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-400">Watermark Verified</h3>
+                        <p class="text-gray-400">This file contains an embedded digital signature</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Watermark Type:</span>
+                        <span class="font-bold text-cyan-400">LSB Steganography</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Extracted Certificate ID:</span>
+                        <span class="font-mono font-bold text-purple-400">{{ result.extracted_certificate_id }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Security Level:</span>
+                        <span class="font-bold text-green-400">High</span>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-green-400/10 border border-green-400/30 rounded-lg">
+                    <p class="text-sm text-green-400">
+                        <span class="font-bold">✓ Tamper-proof:</span> Watermark is destroyed if file is edited
+                        <br>
+                        <span class="font-bold">✓ Invisible:</span> Not detectable by human eye
+                        <br>
+                        <span class="font-bold">✓ Persistent:</span> Survives format conversions
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- AI Risk Analysis -->
+<!-- GANTI bagian AI Risk Analysis (sekitar baris 230-270) DENGAN: -->
+
+<!-- Forensic Analysis Results -->
+{% if result.forensic_analysis %}
+<div class="glass rounded-2xl p-8 mb-8 border-2 
+            {% if result.forensic_analysis.is_authentic %}border-green-400/50{% else %}border-red-400/50{% endif %}">
+    
+    <!-- Verdict Header -->
+    <div class="text-center mb-8">
+        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center
+                    {% if result.forensic_analysis.is_authentic %}bg-green-400/20{% else %}bg-red-400/20{% endif %}">
+            <span class="text-5xl">{% if result.forensic_analysis.is_authentic %}✅{% else %}⚠️{% endif %}</span>
+        </div>
+        <h2 class="text-3xl font-bold mb-2 
+                   {% if result.forensic_analysis.is_authentic %}text-green-400{% else %}text-red-400{% endif %}">
+            {% if result.forensic_analysis.is_authentic %}
+                Authentic Image
+            {% else %}
+                {{ result.forensic_analysis.manipulation_type|replace('_', ' ')|title }}
+            {% endif %}
+        </h2>
+        <p class="text-gray-400">
+            Confidence: {{ (result.forensic_analysis.confidence * 100)|round(1) }}%
+        </p>
+    </div>
+
+    <!-- AI-Generated Detection (ML-based) -->
+    {% if result.forensic_analysis.analysis_methods.ai_generated %}
+    {% set ai_data = result.forensic_analysis.analysis_methods.ai_generated %}
+    {% if ai_data.method == 'deep_learning' %}
+
+    <div class="glass rounded-2xl p-6 mb-6 border border-purple-400/30 bg-purple-400/5">
+        <div class="flex items-center mb-4">
+            <svg class="w-6 h-6 text-purple-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <h3 class="text-lg font-bold text-purple-400">Deep Learning Analysis</h3>
+        </div>
+        
+        <div class="text-center mb-4 p-4 rounded-lg 
+                    {% if ai_data.is_ai_generated %}bg-red-400/20 border border-red-400/30{% else %}bg-green-400/20 border border-green-400/30{% endif %}">
+            <p class="text-2xl font-bold {% if ai_data.is_ai_generated %}text-red-400{% else %}text-green-400{% endif %}">
+                {% if ai_data.is_ai_generated %}
+                    🤖 AI-Generated Image Detected
+                {% else %}
+                    📷 Authentic Photograph
+                {% endif %}
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+                Confidence: {{ (ai_data.confidence * 100)|round(1) }}% | 
+                Model: {{ ai_data.model_version }}
+            </p>
+        </div>
+        
+        {% if ai_data.model_scores %}
+        <div class="mb-4">
+            <p class="text-sm text-gray-400 mb-2">Ensemble Model Scores:</p>
+            <div class="space-y-2">
+                {% for model, score in ai_data.model_scores.items() %}
+                <div class="flex items-center">
+                    <span class="text-xs text-gray-500 w-24">{{ model|replace('_', ' ')|title }}</span>
+                    <div class="flex-1 bg-gray-800 rounded-full h-2 mx-2">
+                        <div class="h-2 rounded-full 
+                                    {% if score > 0.7 %}bg-red-400
+                                    {% elif score > 0.4 %}bg-yellow-400
+                                    {% else %}bg-green-400{% endif %}"
+                             style="width: {{ score * 100 }}%"></div>
+                    </div>
+                    <span class="text-xs w-12 text-right">{{ (score * 100)|round(0) }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if ai_data.explanation %}
+        <div class="bg-gray-800/50 rounded-lg p-3">
+            <p class="text-sm text-gray-300">
+                <span class="text-cyan-400">Analysis:</span> {{ ai_data.explanation }}
+            </p>
+        </div>
+        {% endif %}
+        
+        {% if ai_data.patch_scores and ai_data.patch_scores|length > 0 %}
+        <div class="mt-4">
+            <p class="text-sm text-gray-400 mb-2">Localized Analysis (9 patches):</p>
+            <div class="grid grid-cols-3 gap-2">
+                {% for score in ai_data.patch_scores %}
+                <div class="aspect-square rounded flex items-center justify-center text-xs font-bold
+                            {% if score > 0.7 %}bg-red-400/30 text-red-400{% elif score > 0.4 %}bg-yellow-400/30 text-yellow-400{% else %}bg-green-400/30 text-green-400{% endif %}">
+                    {{ (score * 100)|round(0) }}%
+                </div>
+                {% endfor %}
+            </div>
+            <p class="text-xs text-gray-500 mt-1">
+                Grid shows AI probability in different regions of image
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    {% endif %}
+    {% endif %}
+
+    <!-- Manipulated Regions Visualization -->
+    {% if result.forensic_analysis.manipulated_regions %}
+    <div class="mb-8">
+        <h3 class="text-xl font-bold mb-4 gradient-text">Detected Manipulations</h3>
+        
+        {% if result.forensic_analysis.heatmap_url %}
+        <div class="mb-4">
+            <img src="{{ result.forensic_analysis.heatmap_url }}" 
+                 alt="Forensic Heatmap" 
+                 class="w-full rounded-lg border border-gray-700">
+            <p class="text-sm text-gray-500 mt-2">
+                Heatmap showing suspicious regions (colored boxes indicate manipulation type)
+            </p>
+        </div>
+        {% endif %}
+        
+        <div class="grid md:grid-cols-2 gap-4">
+            {% for region in result.forensic_analysis.manipulated_regions %}
+            <div class="bg-gray-800/50 rounded-lg p-4 border-l-4 
+                        {% if region.type == 'copy_move' %}border-red-400
+                        {% elif region.type == 'ela_anomaly' %}border-cyan-400
+                        {% elif region.type == 'ai_generated' %}border-purple-400
+                        {% else %}border-yellow-400{% endif %}">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-semibold text-white">{{ region.type|replace('_', ' ')|title }}</p>
+                        <p class="text-sm text-gray-400">{{ region.description }}</p>
+                    </div>
+                    <span class="text-sm font-bold 
+                                {% if region.confidence > 70 %}text-red-400
+                                {% elif region.confidence > 40 %}text-yellow-400
+                                {% else %}text-green-400{% endif %}">
+                        {{ region.confidence|round(0) }}%
+                    </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">
+                    Location: ({{ region.x }}, {{ region.y }}) - {{ region.width }}x{{ region.height }}px
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Detailed Analysis Methods -->
+    <div class="space-y-4 mb-8">
+        <h3 class="text-xl font-bold gradient-text">Analysis Details</h3>
+        
+        {% for method, data in result.forensic_analysis.analysis_methods.items() %}
+        {% if data and not data.error %}
+        <div class="bg-gray-800/30 rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="font-semibold text-cyan-400">{{ method|replace('_', ' ')|title }}</span>
+                {% if data.score is defined %}
+                <div class="flex items-center">
+                    <div class="w-24 bg-gray-700 rounded-full h-2 mr-2">
+                        <div class="h-2 rounded-full 
+                                    {% if data.score < 0.3 %}bg-green-400
+                                    {% elif data.score < 0.7 %}bg-yellow-400
+                                    {% else %}bg-red-400{% endif %}"
+                             style="width: {{ data.score * 100 }}%"></div>
+                    </div>
+                    <span class="text-sm">{{ (data.score * 100)|round(0) }}%</span>
+                </div>
+                {% endif %}
+            </div>
+            <p class="text-sm text-gray-400">{{ data.interpretation }}</p>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Recommendations -->
+    <div class="bg-gray-800/50 rounded-lg p-6">
+        <h3 class="text-lg font-bold mb-4 text-white">Expert Recommendations</h3>
+        <div class="space-y-2">
+            {% for rec in result.forensic_analysis.recommendations %}
+            <p class="text-sm {% if '✓' in rec %}text-green-400{% elif '⚠' in rec %}text-yellow-400{% else %}text-gray-300{% endif %}">
+                {{ rec }}
+            </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Legacy AI Analysis (untuk backward compatibility) -->
+{% if result.ai_analysis and result.ai_analysis.success and not result.forensic_analysis %}
+<div class="glass rounded-2xl p-8 mb-8">
+    <h2 class="text-2xl font-bold mb-6 gradient-text">AI Risk Analysis</h2>
+    
+    <div class="mb-8">
+        <div class="flex justify-between text-sm mb-2">
+            <span>AI Manipulation Risk</span>
+            <span class="font-bold">{{ (result.ai_analysis.risk_score * 100)|round(1) }}%</span>
+        </div>
+        <div class="w-full bg-gray-800 rounded-full h-4">
+            <div class="h-4 rounded-full 
+                        {% if result.ai_analysis.risk_score < 0.3 %} risk-low
+                        {% elif result.ai_analysis.risk_score < 0.7 %} risk-medium
+                        {% else %} risk-high {% endif %}"
+                 style="width: {{ result.ai_analysis.risk_score * 100 }}%"></div>
+        </div>
+        <div class="mt-2 text-sm text-gray-400">
+            Risk Level: <span class="font-bold">{{ result.ai_analysis.risk_level }}</span>
+            {% if result.ai_analysis.confidence is defined %}
+            • Confidence: <span class="font-bold">{{ (result.ai_analysis.confidence * 100)|round(1) }}%</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if result.ai_analysis.detected_signals %}
+    <div>
+        <h3 class="text-lg font-semibold mb-4 text-cyan-400">Detected Signals</h3>
+        <div class="space-y-3">
+            {% for signal in result.ai_analysis.detected_signals %}
+            <div class="flex items-start">
+                <svg class="w-5 h-5 mt-0.5 mr-3 text-yellow-400 flex-shrink-0" 
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+                <span>{{ signal }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+            <!-- Deepfake Analysis -->
+            {% if result.deepfake_analysis and result.deepfake_analysis.success %}
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Deepfake & Tampering Analysis</h2>
+                
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Composite Risk Score</span>
+                        <span class="font-bold">{{ (result.deepfake_analysis.composite_risk_score * 100)|round(1) }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-4">
+                        <div class="h-4 rounded-full 
+                                    {% if result.deepfake_analysis.composite_risk_score < 0.3 %} risk-low
+                                    {% elif result.deepfake_analysis.composite_risk_score < 0.7 %} risk-medium
+                                    {% else %} risk-high {% endif %}"
+                             style="width: {{ result.deepfake_analysis.composite_risk_score * 100 }}%"></div>
+                    </div>
+                    <div class="mt-2 text-sm text-gray-400">
+                        Risk Level: <span class="font-bold">{{ result.deepfake_analysis.risk_level }}</span>
+                    </div>
+                </div>
+                
+                {% if result.deepfake_analysis.detected_indicators %}
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-cyan-400">Forensic Indicators</h3>
+                    <div class="space-y-3">
+                        {% for indicator in result.deepfake_analysis.detected_indicators %}
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mt-0.5 mr-3 text-red-400 flex-shrink-0" 
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                            <span>{{ indicator }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if result.deepfake_analysis.recommendations %}
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold mb-4 text-cyan-400">Recommendations</h3>
+                    <div class="space-y-3">
+                        {% for rec in result.deepfake_analysis.recommendations %}
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mt-0.5 mr-3 text-green-400 flex-shrink-0" 
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span>{{ rec }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- ELA Analysis -->
+            {% if result.ela_analysis and result.ela_analysis.success %}
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6 gradient-text">Forensic Image Analysis (ELA)</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    {% if result.ela_image %}
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-cyan-400">Error Level Analysis</h3>
+                        <div class="bg-dark-800 rounded-lg p-4">
+                            <img src="{{ result.ela_image }}" alt="ELA Analysis" 
+                                 class="w-full h-auto rounded-lg">
+                        </div>
+                        <p class="text-gray-400 text-sm mt-2">
+                            ELA highlights areas with different compression levels, 
+                            which can indicate tampering.
+                        </p>
+                    </div>
+                    {% endif %}
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-cyan-400">Analysis Metrics</h3>
+                        <div class="space-y-4">
+                            {% if result.ela_analysis.metrics %}
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-400">Edge Concentration</span>
+                                    <span class="font-bold">{{ result.ela_analysis.metrics.edge_score|round(3) }}</span>
+                                </div>
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="h-2 rounded-full bg-cyan-400"
+                                         style="width: {{ result.ela_analysis.metrics.edge_score * 500 }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-400">Uniformity Score</span>
+                                    <span class="font-bold">{{ result.ela_analysis.metrics.uniformity_score|round(3) }}</span>
+                                </div>
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="h-2 rounded-full bg-purple-400"
+                                         style="width: {{ result.ela_analysis.metrics.uniformity_score * 100 }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-400">Tampering Risk</span>
+                                    <span class="font-bold">{{ (result.ela_analysis.metrics.risk_score * 100)|round(1) }}%</span>
+                                </div>
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="h-2 rounded-full 
+                                                {% if result.ela_analysis.metrics.risk_score < 0.3 %} risk-low
+                                                {% elif result.ela_analysis.metrics.risk_score < 0.7 %} risk-medium
+                                                {% else %} risk-high {% endif %}"
+                                         style="width: {{ result.ela_analysis.metrics.risk_score * 100 }}%"></div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if result.ela_analysis.tampering_indicators %}
+                            <div class="mt-6">
+                                <h4 class="font-semibold mb-3 text-cyan-400">Detected Indicators</h4>
+                                <div class="space-y-2">
+                                    {% for indicator in result.ela_analysis.tampering_indicators %}
+                                    <div class="flex items-start">
+                                        <svg class="w-4 h-4 mt-0.5 mr-2 text-yellow-400 flex-shrink-0" 
+                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <span class="text-sm">{{ indicator }}</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Actions -->
+            <div class="glass rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold mb-6 gradient-text">Next Steps</h3>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="/verify" 
+                       class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-xl 
+                              font-bold text-lg hover:from-cyan-600 hover:to-cyan-700 transition">
+                        Verify Another File
+                    </a>
+                    {% if not result.certificate_found %}
+                    <a href="/creator" 
+                       class="px-8 py-4 glass border border-cyan-400/30 rounded-xl font-bold text-lg 
+                              hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                        Register This Content
+                    </a>
+                    {% endif %}
+                    <a href="/" 
+                       class="px-8 py-4 glass border border-gray-700 rounded-xl font-bold text-lg 
+                              hover:border-purple-400/50 hover:bg-purple-400/10 transition">
+                        Return Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Copy hash to clipboard
+        document.querySelectorAll('.font-mono').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                navigator.clipboard.writeText(text);
+                
+                const original = this.textContent;
+                this.textContent = 'Copied!';
+                this.style.color = '#00FFFF';
+                
+                setTimeout(() => {
+                    this.textContent = original;
+                    this.style.color = '';
+                }, 2000);
+            });
+        });
+        
+        // Print result
+        function printResult() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

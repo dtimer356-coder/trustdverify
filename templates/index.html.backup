@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustDverify Global - Fight Misinformation with Authenticity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyan: {
+                            400: '#00FFFF',
+                            500: '#00E5E5',
+                            600: '#00CCCC',
+                        },
+                        purple: {
+                            400: '#9D4EDD',
+                            500: '#7B2CBF',
+                            600: '#5A189A',
+                        },
+                        dark: {
+                            900: '#0A0A0F',
+                            800: '#12121F',
+                            700: '#1A1A2F',
+                            600: '#24243F',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(0, 255, 255, 0.5)' },
+                            '50%': { boxShadow: '0 0 40px rgba(0, 255, 255, 0.8)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #1A1A2F 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(26, 26, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .neon-glow-purple {
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .upload-area {
+            border: 2px dashed rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #00FFFF;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-sans">
+    <!-- Navigation -->
+    <nav class="glass fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-lg"></div>
+                    <span class="text-2xl font-bold gradient-text">TrustDverify</span>
+                    <span class="text-sm text-cyan-400 font-semibold">GLOBAL</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-cyan-400 font-semibold hover:text-cyan-300 transition">Home</a>
+                    <a href="/creator" class="text-gray-300 hover:text-cyan-300 transition">Register Content</a>
+                    <a href="/verify" class="text-gray-300 hover:text-cyan-300 transition">Verify Content</a>
+                    <a href="/admin" class="text-gray-300 hover:text-cyan-300 transition">Admin</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-cyan-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        <span class="block">Fight</span>
+                        <span class="gradient-text">Misinformation</span>
+                        <span class="block">with Digital</span>
+                        <span class="gradient-text">Authenticity</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-8">
+                        TrustDverify Global provides enterprise-grade content verification 
+                        to combat AI deepfakes, misinformation, and digital tampering.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="/verify" 
+                           class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg font-semibold 
+                                  hover:from-cyan-600 hover:to-cyan-700 transition transform hover:-translate-y-1 
+                                  neon-glow">
+                            Verify Content →
+                        </a>
+                        <a href="/creator" 
+                           class="px-8 py-4 glass rounded-lg font-semibold border border-cyan-400/30 
+                                  hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                            Register Content
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 
+                                    rounded-3xl blur-2xl animate-pulse"></div>
+                        <div class="relative glass rounded-2xl p-8 max-w-md animate-float">
+                            <div class="text-center mb-6">
+                                <div class="w-20 h-20 bg-gradient-to-br from-cyan-400 to-purple-500 
+                                            rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold gradient-text">Live Verification</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Total Certificates</span>
+                                    <span class="text-cyan-400 font-bold">{{ stats.total_certificates|default(0) }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Verifications</span>
+                                    <span class="text-cyan-400 font-bold">{{ stats.total_verifications|default(0) }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">AI Analysis</span>
+                                    <span class="text-green-400 font-bold">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Enterprise-Grade Verification</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass rounded-2xl p-8 hover:neon-glow transition">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-xl 
+                                flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Digital Fingerprinting</h3>
+                    <p class="text-gray-400">
+                        Generate unique SHA256 hashes for content, creating tamper-evident 
+                        digital fingerprints that can't be forged.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="glass rounded-2xl p-8 hover:neon-glow-purple transition">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl 
+                                flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI Deepfake Detection</h3>
+                    <p class="text-gray-400">
+                        Advanced forensic analysis including Error Level Analysis (ELA) 
+                        and statistical pattern detection to identify AI-generated content.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="glass rounded-2xl p-8 hover:neon-glow transition">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-xl 
+                                flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Provenance Certificates</h3>
+                    <p class="text-gray-400">
+                        Generate C2PA-compliant manifests and official certificates 
+                        with QR codes for instant verification anywhere.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="glass rounded-3xl p-12 text-center">
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Ready to Secure Your Content?</h2>
+                <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Join organizations worldwide in the fight against misinformation. 
+                    Register your authentic content or verify suspicious media in seconds.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="/creator" 
+                       class="px-10 py-5 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-xl font-bold 
+                              text-lg hover:from-cyan-600 hover:to-cyan-700 transition transform hover:-translate-y-1 
+                              neon-glow">
+                        Start Registration
+                    </a>
+                    <a href="/verify" 
+                       class="px-10 py-5 glass border border-cyan-400/30 rounded-xl font-bold text-lg 
+                              hover:border-cyan-400/50 hover:bg-cyan-400/10 transition">
+                        Verify Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass mt-20">
+        <div class="container mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-lg"></div>
+                        <span class="text-xl font-bold gradient-text">TrustDverify</span>
+                        <span class="text-sm text-cyan-400 font-semibold">GLOBAL</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        World Economic Forum Content Authenticity Initiative
+                    </p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-500 text-sm mb-2">
+                        © 2024 TrustDverify Global. All rights reserved.
+                    </p>
+                    <p class="text-gray-600 text-xs">
+                        Combatting misinformation with digital authenticity
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 glass z-50 hidden transform transition-transform duration-300">
+        <div class="flex flex-col items-center justify-center h-full">
+            <button id="closeMenu" class="absolute top-6 right-6 text-cyan-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="space-y-8 text-center">
+                <a href="/" class="block text-3xl text-cyan-400 font-semibold">Home</a>
+                <a href="/creator" class="block text-3xl text-gray-300 hover:text-cyan-300 transition">Register Content</a>
+                <a href="/verify" class="block text-3xl text-gray-300 hover:text-cyan-300 transition">Verify Content</a>
+                <a href="/admin" class="block text-3xl text-gray-300 hover:text-cyan-300 transition">Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            setTimeout(() => mobileMenu.classList.remove('transform'), 10);
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('transform');
+            setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Flask
+instance/
+.webassets-cache
+
+# Uploads & generated files (jangan upload ke git)
+uploads/*
+!uploads/.gitkeep
+static/qr_codes/*
+!static/qr_codes/.gitkeep
+static/certificates/*
+!static/certificates/.gitkeep
+static/ela_results/*
+!static/ela_results/.gitkeep
+ledger/*.json
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

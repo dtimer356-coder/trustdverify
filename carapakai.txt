@@ -1,0 +1,5 @@
+python3.12 -m venv venv
+source venv/bin/activate
+pip install Pillow==10.1.0
+
+baru install pip install -r requestest.txt
